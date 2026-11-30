@@ -1,0 +1,155 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --card: #f2f2f2;
+  --text: #0f0f0f;
+  --muted: #606060;
+  --accent: #e53935;
+  --blue: #3ea6ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0f;
+    --card: #272727;
+    --text: #f1f1f1;
+    --muted: #aaaaaa;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  margin: 0;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 Roboto, Arial, sans-serif;
+}
+
+header,
+footer,
+.video-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.icon {
+  padding: 2px 6px;
+  background: none;
+  opacity: 0.6;
+}
+
+button.icon:hover {
+  opacity: 1;
+}
+
+#search {
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+#search:focus {
+  outline: 2px solid var(--blue);
+  border-color: transparent;
+}
+
+#list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.video {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.video-title {
+  overflow: hidden;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-title:hover {
+  text-decoration: underline;
+}
+
+ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+li:hover {
+  background: rgba(127, 127, 127, 0.15);
+}
+
+.time {
+  flex-shrink: 0;
+  color: var(--blue);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* show max 2 lines per note */
+  -webkit-box-orient: vertical;
+  white-space: pre-wrap;
+}
+
+.empty {
+  padding: 24px 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.error {
+  color: var(--accent);
+}
+
+footer {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}

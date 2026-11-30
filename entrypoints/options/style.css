@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --card: #f2f2f2;
+  --text: #0f0f0f;
+  --muted: #606060;
+  --accent: #e53935;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0f;
+    --card: #272727;
+    --text: #f1f1f1;
+    --muted: #aaaaaa;
+  }
+}
+
+body {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 0 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 Roboto, Arial, sans-serif;
+}
+
+section {
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--card);
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 17px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+input[type='number'] {
+  width: 56px;
+  padding: 3px 6px;
+  font: inherit;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+button,
+label.button {
+  display: inline-block;
+  margin: 0;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 18px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.danger {
+  background: #555;
+}
+
+button.danger:hover {
+  background: var(--accent);
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.status {
+  color: #43a047;
+}
+
+.status.error {
+  color: var(--accent);
+}
+
+kbd,
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(127, 127, 127, 0.2);
+}

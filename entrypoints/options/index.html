@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Timestamp Notes – Settings</title>
+    <!-- WXT reads this and adds "open_in_tab": true to the manifest -->
+    <meta name="manifest.open_in_tab" content="true" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h1>📝 Timestamp Notes – Settings</h1>
+
+    <section>
+      <h2>Notes</h2>
+      <form id="settings-form" novalidate>
+        <label>
+          Place a new note
+          <input id="rewind" type="number" min="0" max="30" step="1" />
+          seconds earlier than the moment you start writing
+        </label>
+        <label><input id="pause" type="checkbox" /> Pause the video while I write a note</label>
+        <label><input id="markers" type="checkbox" /> Show note markers on the video progress bar</label>
+        <div class="row">
+          <button type="submit">Save settings</button>
+          <span id="settings-status" class="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Keyboard shortcut</h2>
+      <p>Current shortcut: <kbd id="shortcut">…</kbd></p>
+      <p class="hint">
+        Change it in Chrome at <code>chrome://extensions/shortcuts</code>, or in Firefox at
+        <code>about:addons</code> → ⚙️ → <em>Manage Extension Shortcuts</em>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Backup</h2>
+      <p class="hint">Save all notes to a file, or load them back (for example on another computer).</p>
+      <div class="row">
+        <button id="export-json">Export backup (.json)</button>
+        <label class="button">
+          Import backup…
+          <input id="import-file" type="file" accept=".json,application/json" hidden />
+        </label>
+      </div>
+      <p id="backup-status" class="status"></p>
+    </section>
+
+    <section>
+      <h2>Danger zone</h2>
+      <button id="delete-all" class="danger">Delete all notes</button>
+    </section>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

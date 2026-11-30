@@ -1,0 +1,152 @@
+/* All classes start with "ytn-" so they never clash with YouTube's own styles.
+   The --yt-spec-* variables are YouTube's colors, so the panel follows light/dark theme. */
+
+.ytn-panel {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--yt-spec-badge-chip-background, #f2f2f2);
+  color: var(--yt-spec-text-primary, #0f0f0f);
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 14px;
+}
+
+.ytn-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.ytn-count {
+  font-size: 13px;
+  color: var(--yt-spec-text-secondary, #606060);
+}
+
+.ytn-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--yt-spec-10-percent-layer, #ccc);
+  border-radius: 8px;
+  background: var(--yt-spec-base-background, #fff);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.ytn-input:focus {
+  outline: 2px solid #3ea6ff;
+  border-color: transparent;
+}
+
+.ytn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.ytn-error {
+  color: #e53935;
+  font-size: 13px;
+}
+
+.ytn-add {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 18px;
+  background: #e53935;
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ytn-add:hover {
+  background: #c62828;
+}
+
+.ytn-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.ytn-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.ytn-note:hover {
+  background: var(--yt-spec-10-percent-layer, rgba(0, 0, 0, 0.05));
+}
+
+/* the note for the part of the video that is playing now */
+.ytn-active {
+  background: rgba(255, 235, 59, 0.25);
+}
+
+.ytn-time {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border: none;
+  border-radius: 6px;
+  background: #3ea6ff;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.ytn-text {
+  flex: 1;
+  white-space: pre-wrap; /* keep new lines from Shift+Enter */
+  word-break: break-word;
+  padding-top: 2px;
+}
+
+.ytn-icon {
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  opacity: 0.5;
+  font-size: 14px;
+}
+
+.ytn-icon:hover {
+  opacity: 1;
+}
+
+.ytn-empty {
+  padding: 6px 8px;
+  color: var(--yt-spec-text-secondary, #606060);
+}
+
+/* ----- Markers on the progress bar ----- */
+.ytn-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* clicks still go to YouTube's progress bar */
+  z-index: 40;
+}
+
+.ytn-marker {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #ffeb3b;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+}
